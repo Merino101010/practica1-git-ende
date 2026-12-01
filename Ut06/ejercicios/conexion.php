@@ -1,6 +1,5 @@
 <?php
-   //  const MODO_DESARROLLO = true;
-const MODO_DESARROLLO = true;
+//  const MODO_DESARROLLO = true;
 
 
 
@@ -22,29 +21,25 @@ $opciones = [
 
 ];
 try {
- $conexion =  new PDO($dsn,'root', '', $opciones);   
-}catch(Exception $e){
-    
-       
+    $conexion =  new PDO($dsn, 'root', '', $opciones);
+} catch (Exception $e) {
+
+
     header("Location: ../404error.php");
 
-    
+
     $e->getMessage();
     error_log("Error coneoxion" .  $e->getMessage());
 
-
-    if(MODO_DESARROLLO == true){
-        exit("error al conetar" . $e->getMessage());
-        //error_log("echo conectados" .  $e->getMessage());
-
-    }else{
-        exit("Servicio no disponible");
-        //error_log("echo no conectados" .  $e->getMessage());
-    
-        //error_log("NO disponible");
-    }
-
-    
-}
-
-
+    //
+    //if (MODO_DESARROLLO == true) {
+    //    exit("error al conetar" . $e->getMessage());
+    //    //error_log("echo conectados" .  $e->getMessage());
+    //
+    //} else {
+    //    exit("Servicio no disponible");
+    //    //error_log("echo no conectados" .  $e->getMessage());
+    //
+    //    //error_log("NO disponible");
+    //}
+}//
