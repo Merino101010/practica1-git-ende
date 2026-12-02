@@ -24,15 +24,28 @@ function comprobarCorreo(string $correo): bool
     return false;
 }
 
+const PASSWDREGEX = '/^.{8,}$/';
 function insertarUsuario(string $nombre,  string $email, string $contraseña): void
 {
     require __DIR__ .  '/../conexion.php';
-    $sql = "INSERT INTO USUARIO (nombre, email, contra) VALUES (:nombre, :email, :contra)";
+
+
+    // TODO utilizar para comprobar el password_verify() para contraseñas hasheadas;
+
+    $sql = "INSERT INTO usuarios (nombre, email, contra) VALUES (:nombre, :email, :contra)";
     $resultadoValores = $conexion->prepare($sql);
-    $resultadoValores->execute([":nombre" => $nombre, "email" => $email, "contra" => $contraseña]);
-    $resultadoValores->rowCount();
-    if ($resultadoValores > 0) {
-        echo "<p>Registrado</p>";
+    $esCorrecta = preg_match(PASSWDREGEX, $contraseña);
+    $contraseña = password_hash($contraseña, PASSWORD_DEFAULT);
+
+    if ($esCorrecta) {
+        $resultadoValores->execute([":nombre" => $nombre, "email" => $email, "contra" => $contraseña]);
+        $filas = $resultadoValores->rowCount();
+
+        if ($filas > 0) {
+            echo "<p>Registrado</p>";
+        } else {
+            echo "<p>No registrado</p>";
+        }
     } else {
         echo "<p>No registrado</p>";
     }
